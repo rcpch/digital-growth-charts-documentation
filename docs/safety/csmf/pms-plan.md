@@ -64,7 +64,11 @@ A **serious incident** — any malfunction or inadequacy that has led, or could 
 
 The signal is recorded as [hazard #174](https://github.com/rcpch/digital-growth-charts-documentation/issues/174). The resulting action added immutable growth-reference and build provenance to calculation results, passed it through the API, and added chart-level handling for matching, legacy, unknown, mismatched and mixed data. The [growth-reference provenance contract](https://github.com/rcpch/digital-growth-charts-documentation/blob/live/spec/growth-reference-provenance-contract.md) records implementation PRs, release versions, automated evidence and remaining verification gaps. This is a reference-selection and presentation-consistency control, not a correction to LMS arithmetic.
 
-There have otherwise been no reports of methodological or mathematical error in the growth-chart calculations, and the continuous static test harness has reported no calculation regressions. Hazard #174 remains open for Clinical Safety Officer review and residual-risk assessment; the presence of merged controls does not by itself justify reducing its risk classification.
+Hazard #174 remains open for Clinical Safety Officer review and residual-risk assessment; the presence of merged controls does not by itself justify reducing its risk classification.
+
+**WHO height-for-age reference data (December 2026).** An independent audit found that `rcpchgrowth` used the boys’ WHO 2006 height-for-age values for girls aged 1,827 days. For a fictional measurement of 100 cm, the error shifted the score from −1.98 SDS to −2.15 SDS, across the −2 SDS threshold. The [engine fix](https://github.com/rcpch/rcpchgrowth-python/pull/137) corrects that row and adds regression tests. The UK-WHO reference is unaffected by this defect.
+
+The team is not aware of clinical use of the standalone WHO reference in the hosted API. That does not rule out use of the Python package directly or in self-hosted deployments. See the [audit report and reproduction](https://github.com/rcpch/rcpchgrowth-python/issues/136) and the [incorrect-centile hazard record](https://github.com/rcpch/digital-growth-charts-documentation/issues/49).
 
 This summary stands as the Platform's current periodic safety position. A consolidated periodic safety review will be produced at least annually as part of, or alongside, the management review, summarising surveillance data, conclusions on safety and performance, and any resulting actions.
 
