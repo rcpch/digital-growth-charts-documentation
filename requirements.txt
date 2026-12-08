@@ -2,7 +2,7 @@
 
 # Zensical theme
 # >= 0.1.3 required for the built-in git-revision-date-localized plugin
-zensical==0.1.4
+zensical==0.1.5
 
 # for the feature which displays authors at the bottom of the page
 # NOTE FOR FUTURE (added 2026.03.05): Zensical does not support this plugin
