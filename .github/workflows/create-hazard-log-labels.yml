@@ -1,10 +1,15 @@
 # Uses https://github.com/crazy-max/ghaction-github-labeler
-# Manually run the Action in the GitHub UI to add Hazard Log Labels as per the YAML file
+# Preview label changes in the GitHub UI before opting in to apply them.
 
 name: create-hazard-log-labels
 
 on:
-  workflow_dispatch
+  workflow_dispatch:
+    inputs:
+      dry-run:
+        description: Preview changes without applying them
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -16,15 +21,10 @@ jobs:
       contents: read
       issues: write
     steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
       - name: Run Labeller
-        if: success()
         uses: crazy-max/ghaction-github-labeler@092cfbf23c7572d3b5d55be3d667ede3df412e52 # v7.0.0
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
-          yaml-file: .github/labels.yml
+          files: .github/labels.yml
           skip-delete: true # won't delete your existing labels
-          dry-run: false
+          dry-run: ${{ inputs.dry-run }}
