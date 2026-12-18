@@ -1,6 +1,6 @@
 # Nightly Dependabot maintenance
 
-Scheduled runs only, in `rcpch/digital-growth-charts-documentation`. Allow 45 minutes, reserving the last 10 for verification and reporting. Run one session at a time. Merge at most one eligible PR per night. There is no coding queue.
+Scheduled runs only, in `rcpch/digital-growth-charts-documentation`. Allow 45 minutes, reserving the last 10 for verification and reporting. Run one session at a time. Merge as many eligible PRs as time permits, one at a time. There is no coding queue.
 
 ## Start
 
@@ -23,4 +23,6 @@ Require a current base and successful GitHub Actions PR checks for the reviewed 
 
 Immediately recheck the base, PR identity, exact head, checks, reviews and clean mergeability. If anything changed, defer. The only permitted write is `gh pr merge <number> --repo rcpch/digital-growth-charts-documentation --merge --match-head-commit <reviewed-sha>`. Never use admin overrides, auto-merge, approvals, comments, commits, pushes, releases or manual deployments. No generated attribution or session links.
 
-Verify the merge and check the resulting `live` workflows, including any site deployment. Report the base, PR link, versions, checks, merge SHA and pending or failed jobs privately. If the result is uncertain, stop and report it rather than retrying. List deferred updates with short reasons. One line suffices on a quiet night.
+After each merge, verify the merge SHA and wait for its `live` checks and any site deployment to succeed. Stop if a result fails, is missing or remains uncertain. Fetch `live` again and refresh the queue. Reassess each remaining candidate against the new base, including the combined dependency changes. Require green CI for that combination via an up-to-date head or a tested merge commit with those exact parents. Defer stale candidates and continue with other eligible PRs.
+
+Report each merge privately with its base, PR link, versions, checks and merge SHA. List pending or failed jobs and deferred updates with short reasons. One line suffices on a quiet night.
