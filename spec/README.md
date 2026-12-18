@@ -4,6 +4,8 @@ This directory contains durable design records, implementation contracts, and th
 
 ## Reading Order
 
+For scheduled dependency maintenance, also read the [nightly runbook](nightly.md).
+
 1. [Site Specification](spec.md) - purpose, audiences, information architecture, and site expectations.
 2. [Growth-Reference Provenance Contract](growth-reference-provenance-contract.md) - API provenance response and persistence contract.
 3. [History of Growth Charts Content Specification](history-of-growth-charts.md) - evidence, structure, timeline, visuals, and review gates for a future clinician-facing history.
