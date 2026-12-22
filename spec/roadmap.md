@@ -4,7 +4,7 @@ This roadmap records only outstanding or partially completed work. Completed wor
 
 Last reviewed: 2026-10-13
 
-Legend: [~] in progress or partially complete, [ ] not started
+Legend: [~] in progress or partially complete, [ ] not started. Items containing `Nightly-ready` may be taken by the scheduled maintenance routine under [spec/nightly.md](nightly.md).
 
 ## P1 - Controlled Change And Deployment
 
