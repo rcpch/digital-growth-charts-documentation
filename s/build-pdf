@@ -20,4 +20,4 @@ cd "$REPO_ROOT"
 COMPOSE_FILE="$REPO_ROOT/docker-compose.yml"
 
 exec docker compose -f "$COMPOSE_FILE" --project-directory "$REPO_ROOT" run --rm --build zensical \
-  sh -c "zensical build --clean && python pdf-export/build-pdfs.py"
+  sh -c "zensical build --clean --strict && python pdf-export/build-pdfs.py"
