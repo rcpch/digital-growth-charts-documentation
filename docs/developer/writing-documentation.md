@@ -26,17 +26,15 @@ Any changes to the `live` branch of the documentation repository trigger a [GitH
 
 This occurs whether changes are made using online or local, offline editing methods.
 
-!!! note "GitHub Branch Protection"
+!!! note "Use a short-lived feature branch"
 
-    Make changes on `prerelease` or another branch rather than committing directly to `live`.
-
-    We have enabled GitHub branch protection on `live`, so changes **must** be made on an intermediate branch and then proposed in a Pull Request targeting `live`.
+    The `live` branch is protected. Start each change on a new branch from the latest `live` commit. Give it a descriptive name such as `docs/update-api-examples`. Open a pull request targeting `live` for review. Once the pull request is merged, delete the feature branch.
 
 ### Online editing of the Markdown
 
 If you are new to Markdown editing, you can use GitHub's interface itself to edit online, by clicking the 'pencil' edit icon in the top right corner of any source code page. There are also external tools like [Prose.io](http://prose.io/) and [StackEdit](https://stackedit.io/) which give you a nice interface for editing MarkDown online, and will sync the changes with GitHub for you.
 
-We will need to review your changes before they are merged into the `live` branch, so please make them on `prerelease` or another branch and open a Pull Request targeting `live`.
+When you commit your edits on GitHub, choose the option to create a new branch. Check that the base branch is `live` before opening the pull request.
 
 Once merged, the changes will be automatically deployed to the live site, and you can see them at [growth.rcpch.ac.uk](https://growth.rcpch.ac.uk).
 
