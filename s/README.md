@@ -27,7 +27,7 @@ The `s/` directory contains some simple convenience scripts to speed up and stan
   - `./s/linkcheck` builds the site and fails if Zensical reports an issue.
   - Additional arguments are passed to `zensical build`.
   - `./s/linkcheck --help` shows available options.
-- `s/build-pdf` produces the complete-site and controlled safety-documentation PDFs.
+- `s/build-pdf` builds the site in strict mode and produces the complete-site and controlled safety-documentation PDFs. Local builds, CI, Azure previews and deployments, and releases use the Python image in `Dockerfile`. Update the image tag there when upgrading Python.
 - `s/docs` is the canonical documentation-preview command and delegates to `s/up`.
   - `./s/docs`
   - `./s/docs -d` (detached)

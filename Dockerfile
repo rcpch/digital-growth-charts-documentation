@@ -1,4 +1,4 @@
-# Base Docker image Official Python 3.12
+# Shared Python version for local builds, CI, Azure and release PDFs.
 FROM python:3.15
 
 # Set 'build-time' environment variables
