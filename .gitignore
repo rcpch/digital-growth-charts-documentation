@@ -30,3 +30,6 @@ __pycache__/
 
 # Retained local-only working files
 /.private/
+
+# Local Claude settings, including in subprojects.
+**/.claude/settings*.json
